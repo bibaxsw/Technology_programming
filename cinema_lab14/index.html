@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CINEMA SPACE — Вечер начинается здесь</title>
+<style>
+:root{--wine:#641f36;--wine2:#87334e;--wine3:#a94f68;--cream:#f4eee5;--milk:#fffaf3;--beige:#e7d9c8;--ink:#2b2023;--muted:#887a7b;--line:#ded1c3;--sage:#6e8e75;--gold:#b79562;--red:#a44a4a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{height:76px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;background:var(--milk);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.brand{font:24px Georgia,serif;letter-spacing:3px;color:var(--wine)}.brand b{font-weight:400;color:var(--wine3)}.nav{display:flex;gap:28px}.nav a{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;text-decoration:none;color:#6e6061}.nav a:hover{color:var(--wine)}.header-right{font:italic 13px Georgia,serif;color:var(--wine)}
+.hero{min-height:430px;padding:65px 8% 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:linear-gradient(105deg,#f7f1e9 0%,#eee3d7 58%,#e3d2c4 100%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #87334e55;right:-110px;top:-150px;transform:rotate(32deg);pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--wine2);font-weight:bold}
+.hero h1{font:clamp(48px,6vw,78px)/.92 Georgia,serif;font-weight:400;letter-spacing:-2px;color:var(--wine);margin:18px 0}
+.hero p{font:italic 17px/1.6 Georgia,serif;color:#786a6a;max-width:460px}
+.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{border:1px solid var(--wine);padding:14px 21px;background:var(--wine);color:var(--milk);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--wine2);transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--wine)}.btn.ghost:hover{background:#641f3610}
+.hero-art{height:300px;position:relative;display:flex;align-items:center;justify-content:center}
+.poster{width:210px;height:286px;background:linear-gradient(145deg,#341c29,#8c3d55 65%,#d3a98d);box-shadow:18px 18px 0 #641f3620;transform:rotate(5deg);padding:22px;color:#fff5e9;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1}
+.poster:before{content:"";position:absolute;inset:12px;border:1px solid #fff6;pointer-events:none}
+.poster small{font-size:9px;letter-spacing:3px}.poster strong{font:35px/.95 Georgia,serif;font-weight:400}.poster em{font:italic 12px Georgia,serif}
+.poster-note{position:absolute;right:2%;bottom:18px;font:italic 14px Georgia,serif;color:var(--wine);transform:rotate(-7deg)}
+main{max-width:1240px;margin:0 auto;padding:55px 24px 80px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px;gap:20px}.section-head h2{font:38px Georgia,serif;font-weight:400;color:var(--wine);margin:8px 0 0}.section-head p{font:italic 13px Georgia,serif;color:var(--muted);margin:0}
+.movie-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.movie{background:var(--milk);border:1px solid var(--line);padding:12px;cursor:pointer;transition:.2s;position:relative}
+.movie:hover{transform:translateY(-5px);box-shadow:0 14px 28px #4b263015}.movie.active{outline:2px solid var(--wine);outline-offset:2px}
+.poster-img{height:300px;position:relative;overflow:hidden;display:flex;align-items:end;padding:18px;color:#fff;background:#33242a}.poster-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}.movie:hover .poster-img img{transform:scale(1.05)}
+.poster-img:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1e111dcc,transparent 72%);z-index:1}.poster-img span{z-index:2}
+.poster-img span{position:relative;font:28px/.98 Georgia,serif;max-width:200px}
+.p1{background:radial-gradient(circle at 70% 25%,#d5a879,#713b4d 35%,#251c2c 80%)}.p2{background:radial-gradient(circle at 35% 30%,#d2b6a0,#8c6471 38%,#34202b 85%)}.p3{background:radial-gradient(circle at 70% 35%,#c6a77c,#6a554e 40%,#282329 85%)}
+.movie-meta{display:flex;justify-content:space-between;align-items:start;gap:8px;padding:14px 3px 4px}.movie-meta strong{font-size:17px}.movie-meta small{white-space:nowrap}.movie-tag{display:inline-block;margin:0 3px 0 0;padding:5px 7px;background:#f0e6dc;color:#795463;font-size:9px;letter-spacing:.7px;text-transform:uppercase}.movie-meta strong{font:20px Georgia,serif;font-weight:400;color:var(--wine)}.movie-meta small{font-size:11px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-5px 0 22px}.filter-btn{border:1px solid var(--line);background:transparent;color:var(--wine);padding:9px 14px;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}.filter-btn.active,.filter-btn:hover{background:var(--wine);color:var(--milk);border-color:var(--wine)}.movie.hidden{display:none}.booking{margin-top:65px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.panel{background:var(--milk);border:1px solid var(--line);padding:25px;box-shadow:7px 7px 0 #e8ddcf;position:relative}
+.panel:before{content:"";position:absolute;top:0;left:0;width:52px;height:4px;background:var(--wine)}
+.panel h3{font:27px Georgia,serif;font-weight:400;color:var(--wine);margin:0 0 7px}.muted{font:italic 13px Georgia,serif;color:var(--muted)}
+.step{display:flex;align-items:center;gap:12px;margin:25px 0 13px}.step-num{width:25px;height:25px;border-radius:50%;background:var(--wine);color:white;display:grid;place-items:center;font:12px Georgia,serif}.step strong{font:18px Georgia,serif;font-weight:400;color:var(--wine)}
+.date-list,.time-list{display:flex;gap:9px;flex-wrap:wrap}
+.choice{border:1px solid var(--line);background:#fffdf8;padding:12px 15px;min-width:72px;text-align:center;cursor:pointer;color:var(--ink);transition:.15s}
+.choice small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.choice strong{font:17px Georgia,serif;font-weight:400}
+.choice.active{background:var(--wine);color:white;border-color:var(--wine)}.choice.active small{color:#e9cdd5}
+.screen-wrap{max-width:620px;margin:35px auto 28px;text-align:center}.screen{height:8px;background:linear-gradient(90deg,transparent,var(--gold),#e5cda8,var(--gold),transparent);border-radius:50%;box-shadow:0 9px 20px #b7956240}.screen-label{font:italic 11px Georgia,serif;letter-spacing:4px;color:#a08c80;margin-top:12px}
+.seat-map{max-width:590px;margin:auto}.row{display:grid;grid-template-columns:22px repeat(8,1fr) 17px repeat(8,1fr);gap:6px;align-items:center;margin:8px 0}.row-label{font:12px Georgia,serif;color:var(--wine);text-align:center}
+.seat{border:1px solid #d1c1b4;border-radius:7px 7px 2px 2px;height:29px;cursor:pointer;background:#e8dfd4;color:#68595b;font-size:10px;position:relative;transition:.15s}
+.seat:after{content:"";position:absolute;left:3px;right:3px;bottom:-3px;height:3px;background:#bfb0a6;border-radius:0 0 3px 3px}
+.seat:hover:not(:disabled){background:#d9c2c1;transform:translateY(-3px)}.seat.selected{background:var(--wine2);border-color:var(--wine2);color:white;box-shadow:0 4px 12px #87334e30}.seat.booked{background:#c9c0b8;color:#8f8580;cursor:not-allowed;border-color:#c9c0b8}
+.legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:24px;color:var(--muted);font-size:11px}.legend span{display:flex;align-items:center;gap:7px}.dot{width:11px;height:11px;background:#e8dfd4;border:1px solid #d1c1b4;border-radius:3px}.dot.sel{background:var(--wine2);border-color:var(--wine2)}.dot.busy{background:#c9c0b8;border-color:#c9c0b8}
+.summary{position:sticky;top:96px}.summary h3{font-size:29px}.summary-movie{padding:15px;background:#f3ebe2;margin:18px 0}.summary-movie strong{font:20px Georgia,serif;color:var(--wine);font-weight:400}.summary-movie small{display:block;color:var(--muted);margin-top:6px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e9dfd5;font-size:12px}.line span:first-child{color:var(--muted)}.line strong{font-weight:600}
+.selected-list{min-height:52px;padding:12px 0;color:var(--wine);font:13px/1.7 Georgia,serif}
+.total{display:flex;justify-content:space-between;align-items:center;margin:18px 0 20px}.total span{font:italic 13px Georgia,serif;color:var(--muted)}.total strong{font:28px Georgia,serif;color:var(--wine);font-weight:400}
+.full{width:100%}.notice{display:none;padding:13px;background:#e8efe6;color:#476c4d;font-size:12px;line-height:1.5;margin-top:14px}.notice.show{display:block}.small-note{font-size:10px;line-height:1.7;color:#988b89;margin-top:15px}
+footer{background:var(--wine);color:#f2e6d9;padding:32px 7%;display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{font:22px Georgia,serif;letter-spacing:2px}footer small{color:#d7bdc1;font:italic 12px Georgia,serif}
+
+.extras{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.field{display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:.4px;color:var(--muted)}
+.field select,.field input{width:100%;min-height:44px;border:1px solid var(--line);background:#fffdf8;color:var(--ink);padding:10px;font:13px Arial;outline:none}
+.field select:focus,.field input:focus{border-color:var(--wine)}
+.hint,.promo-help{font:italic 12px/1.6 Georgia,serif;color:var(--muted);margin:8px 0 18px}
+.checkline{display:flex;align-items:center;gap:10px;padding:14px;background:#f3ebe2;margin:12px 0;cursor:pointer}
+.checkline input,.pay-option input{accent-color:var(--wine);width:16px;height:16px}
+.checkline b,.pay-option b{display:block;color:var(--wine);font:16px Georgia,serif;font-weight:400}
+.checkline small,.pay-option small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.promo-row{align-items:end}.promo-help{margin:0 0 8px}
+.payment-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.pay-option{display:flex;gap:9px;align-items:center;padding:13px 10px;border:1px solid var(--line);background:#fffdf8;cursor:pointer}
+.pay-option:has(input:checked){border-color:var(--wine);background:#f5eae9}
+.pay-option b{font-size:14px}.pay-option small{font-size:9px}
+@media(max-width:520px){.field-grid,.payment-grid{grid-template-columns:1fr}.promo-help{margin:4px 0 8px}}
+@media(max-width:1000px){.movie-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:850px){.nav{display:none}.hero{grid-template-columns:1fr;padding:48px 7%}.hero-art{display:none}.movie-grid{grid-template-columns:1fr 1fr}.booking{grid-template-columns:1fr}.summary{position:static;order:2}}
+@media(max-width:520px){header{height:65px;padding:0 18px}.header-right{font-size:11px}.hero h1{font-size:49px}.movie-grid{grid-template-columns:1fr}.poster-img{height:245px}.section-head{align-items:start;flex-direction:column}.panel{padding:18px}.row{gap:3px;grid-template-columns:16px repeat(8,minmax(0,1fr)) 7px repeat(8,minmax(0,1fr))}.seat{height:23px;font-size:8px}.row-label{font-size:9px}main{padding:40px 14px 60px}footer{flex-direction:column;align-items:start}}
+
+/* CINEMA SPACE — Burgundy × Champagne Grand Edition */
+:root{
+ --wine:#54172f;--wine2:#762642;--wine3:#a45c70;
+ --cream:#f1e8dc;--milk:#fffaf2;--beige:#dfcdb8;
+ --ink:#291c22;--muted:#837477;--line:#ddcabb;
+ --gold:#b99a6b;--sage:#78816c;
+}
+body{background:#f4ede4;color:var(--ink)}
+header{height:82px;background:rgba(255,250,242,.96);backdrop-filter:blur(14px);box-shadow:0 8px 30px #3217250b}
+.brand{font-size:26px;letter-spacing:3.5px}
+.brand b{color:#b17a83}
+.nav a{font-size:10px;letter-spacing:1.8px}
+.hero{min-height:510px;padding:76px 8% 72px;background:
+ radial-gradient(ellipse at 78% 18%,#e3cbb8 0%,transparent 38%),
+ linear-gradient(112deg,#fbf5ec 0%,#efe1d3 55%,#d9c1b0 100%)}
+.hero h1{font-size:clamp(56px,7vw,90px);line-height:.91;letter-spacing:-3px}
+.hero p{font-size:18px;max-width:490px}
+.hero:after{width:560px;height:560px;border-color:#54172f35;right:-180px;top:-220px}
+.hero-art{height:370px;isolation:isolate}
+.poster{width:220px;height:310px;padding:25px;background:linear-gradient(145deg,#45172c,#8c4258 65%,#c6a17f);box-shadow:20px 22px 0 #54172f1c,0 25px 65px #34131e30;transform:rotate(4deg)}
+.poster strong{font-size:38px}
+.poster-note{right:-2%;bottom:8px;font-size:16px}
+main{max-width:1320px;padding:70px 28px 95px}
+.section-head{margin-bottom:30px}
+.section-head h2{font-size:44px;letter-spacing:-1px}
+.eyebrow{letter-spacing:3.3px}
+.movie-grid{gap:20px}
+.movie{padding:11px 11px 16px;border-color:#e1d2c3;box-shadow:0 6px 20px #3d20200a}
+.movie:hover{box-shadow:0 18px 38px #3d20201c}
+.movie.active{outline:2px solid var(--wine);outline-offset:3px;box-shadow:0 15px 30px #54172f18}
+.poster-img{height:320px}
+.poster-img span{font-size:30px;text-shadow:0 2px 15px #1d1018}
+.movie-tag{background:#eee2d4;color:#6e3348;letter-spacing:1.1px}
+.filters{gap:10px;margin-bottom:28px}
+.filter-btn{border-radius:99px;padding:11px 18px;letter-spacing:1.2px}
+.booking{margin-top:78px;gap:26px}
+.panel{border:1px solid #e0d0c0;padding:30px;box-shadow:10px 10px 0 #e6d8ca,0 20px 55px #4a26300b}
+.panel:before{width:76px;height:5px}
+.panel h3{font-size:31px}
+.step{margin-top:28px}
+.step-num{width:29px;height:29px;background:var(--wine2)}
+.choice{border-radius:3px;padding:13px 17px}
+.choice.active{box-shadow:0 5px 14px #54172f24}
+.screen{height:10px;box-shadow:0 12px 25px #b795624a}
+.seat{height:31px;border-radius:8px 8px 3px 3px}
+.seat.selected{background:#8d3b55;border-color:#8d3b55}
+.summary{background:#fffaf3}
+.summary-movie{background:#f0e4d8;border-left:3px solid var(--wine2)}
+.total strong{font-size:32px}
+.btn{border-radius:2px;padding:15px 23px;letter-spacing:1.8px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.field select,.field input,.pay-option,.checkline{border-radius:2px}
+.pay-option:has(input:checked){box-shadow:inset 0 0 0 1px var(--wine)}
+footer{padding:42px 8%;background:linear-gradient(110deg,#431329,#641f3b 70%,#7d3c50)}
+@media(max-width:1000px){.poster-img{height:290px}}
+@media(max-width:850px){.hero{min-height:unset}.hero-art{height:320px}.poster-img{height:270px}.panel{padding:24px}}
+@media(max-width:520px){.hero{padding:48px 7%}.hero h1{font-size:54px}.hero-art{height:270px}.poster{height:245px;width:175px}.poster-img{height:310px}.section-head h2{font-size:35px}.panel{padding:18px}}
+
+
+.hero-art{position:relative}
+.hero-photo{position:absolute;overflow:hidden;border:8px solid #fffaf2;box-shadow:0 22px 55px #3b172b30}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo-back{width:190px;height:270px;right:12%;top:18px;transform:rotate(9deg)}
+.hero-photo-front{width:205px;height:290px;left:12%;top:38px;transform:rotate(-7deg);z-index:2}
+.hero-stamp{position:absolute;right:1%;top:3%;z-index:3;width:92px;height:92px;border:1px solid #8a5964;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f7eee3e8;color:var(--wine);transform:rotate(12deg);font-family:Georgia,serif}
+.hero-stamp small{font-size:8px;letter-spacing:2px}.hero-stamp b{font-size:22px;font-weight:400}
+@media(max-width:850px){.hero-photo-back{right:15%}.hero-photo-front{left:15%}}
+@media(max-width:520px){.hero-photo-back{width:155px;height:220px;right:12%;top:18px}.hero-photo-front{width:165px;height:235px;left:12%;top:28px}.hero-stamp{right:4%;width:75px;height:75px}}
+
+
+.cinema-story{margin:88px 0 10px;background:#54172f;color:#fff8ee;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;min-height:460px}
+.cinema-story:before{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff25;transform:rotate(35deg);left:-230px;top:-190px}
+.story-copy{padding:58px 8% 38px 10%;position:relative;z-index:1}
+.story-copy .eyebrow{color:#d6b99a}
+.story-copy h2{font:clamp(43px,5vw,65px)/.98 Georgia,serif;font-weight:400;margin:22px 0;color:#fff8ee;letter-spacing:-1.5px}
+.story-copy h2 i{color:#d9b99a;font-weight:400}
+.story-copy p{font:italic 16px/1.7 Georgia,serif;color:#e0cfd0;max-width:390px}
+.story-link{display:inline-flex;gap:28px;align-items:center;margin-top:18px;color:#f4dfc8;text-decoration:none;text-transform:uppercase;letter-spacing:1.7px;font-size:10px;border-bottom:1px solid #d5b49c;padding-bottom:10px}
+.story-visual{position:relative;min-height:460px;overflow:hidden}
+.story-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(.8)}
+.story-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#25111bd9,transparent 70%)}
+.story-caption{position:absolute;z-index:1;bottom:32px;left:35px;color:white}
+.story-caption small{display:block;letter-spacing:3px;font-size:9px;color:#e5c8ae;margin-bottom:10px}
+.story-caption strong{font:28px/1.1 Georgia,serif;font-weight:400}
+.story-stats{grid-column:1/-1;display:flex;justify-content:space-around;gap:15px;padding:22px 8%;border-top:1px solid #ffffff25;background:#451329}
+.story-stats div{display:flex;align-items:center;gap:12px}
+.story-stats b{font:30px Georgia,serif;color:#dfc09e;font-weight:400}
+.story-stats span{font:italic 12px Georgia,serif;color:#e4d1d0}
+@media(max-width:750px){.cinema-story{grid-template-columns:1fr}.story-copy{padding:42px 8%}.story-visual{min-height:340px}.story-stats{padding:18px 6%;flex-wrap:wrap;justify-content:space-between}.story-stats div{min-width:42%}}
+@media(max-width:480px){.story-stats div{min-width:100%}.story-visual{min-height:300px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">CINEMA <b>SPACE</b></div>
+ <nav class="nav"><a href="#movies">Фильмы</a><a href="#booking">Расписание</a><a href="#booking">Билеты</a></nav>
+ <div class="header-right">Ваш вечер начинается здесь</div>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">Кино · впечатления · атмосфера</div><h1>Больше, чем<br>просто кино.</h1><p>Выберите фильм, удобный сеанс и лучшие места в зале. Остальное — магия большого экрана.</p><div class="hero-actions"><button class="btn" onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">Выбрать фильм</button><button class="btn ghost" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">К бронированию</button></div></div>
+ <div class="hero-art">
+  <div class="hero-photo hero-photo-back"><img src="images/poster_03.jpg" alt="Зимняя сказка"></div>
+  <div class="hero-photo hero-photo-front"><img src="images/poster_01.jpg" alt="Лис и пёс — история дружбы"></div>
+  <div class="hero-stamp"><small>WINTER</small><b>№ 01</b><small>COLLECTION</small></div>
+  <div class="poster-note">Истории оживают на экране</div>
+ </div>
+</section>
+<main>
+<section id="movies">
+ <div class="section-head"><div><div class="eyebrow">Зимняя афиша</div><h2>Выберите свою историю</h2></div><p>Мультфильмы, семейное кино и уютные вечера</p></div>
+ <div class="filters" aria-label="Фильтр афиши">
+  <button class="filter-btn active" data-filter="all" onclick="filterMovies(this)">Все</button>
+  <button class="filter-btn" data-filter="winter" onclick="filterMovies(this)">Зимнее настроение</button>
+  <button class="filter-btn" data-filter="animation" onclick="filterMovies(this)">Мультфильмы</button>
+  <button class="filter-btn" data-filter="family" onclick="filterMovies(this)">Семейные</button>
+ </div>
+ <div class="movie-grid" id="movieGrid">
+  <article class="movie active" data-movie="Лис и пёс" data-duration="1 ч 23 мин" data-categories="winter animation" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_01.jpg" alt="Иллюстрация к фильму «Лис и пёс»" loading="lazy"><span>Лис и пёс</span></div><div class="movie-meta"><strong>Лис и пёс</strong><small>6+ · 1981</small></div><div class="movie-tag">мультфильм</div><p class="muted">История дружбы, которую помнишь всю жизнь</p></article>
+  <article class="movie" data-movie="Полярный экспресс" data-duration="1 ч 40 мин" data-categories="winter animation family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_02.jpg" alt="Иллюстрация к фильму «Полярный экспресс»" loading="lazy"><span>Полярный экспресс</span></div><div class="movie-meta"><strong>Полярный экспресс</strong><small>6+ · 2004</small></div><div class="movie-tag">мультфильм</div><p class="muted">Ночное путешествие в канун Рождества</p></article>
+  <article class="movie" data-movie="Клаус" data-duration="1 ч 36 мин" data-categories="winter animation family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_03.jpg" alt="Иллюстрация к фильму «Клаус»" loading="lazy"><span>Клаус</span></div><div class="movie-meta"><strong>Клаус</strong><small>6+ · 2019</small></div><div class="movie-tag">мультфильм</div><p class="muted">Тёплая история о доброте и чуде</p></article>
+  <article class="movie" data-movie="Холодное сердце" data-duration="1 ч 42 мин" data-categories="winter animation family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_04.jpg" alt="Иллюстрация к фильму «Холодное сердце»" loading="lazy"><span>Холодное сердце</span></div><div class="movie-meta"><strong>Холодное сердце</strong><small>6+ · 2013</small></div><div class="movie-tag">мультфильм</div><p class="muted">Снежная сказка о сестринской любви</p></article>
+  <article class="movie" data-movie="Хранители снов" data-duration="1 ч 37 мин" data-categories="winter animation family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_05.jpg" alt="Иллюстрация к фильму «Хранители снов»" loading="lazy"><span>Хранители снов</span></div><div class="movie-meta"><strong>Хранители снов</strong><small>6+ · 2012</small></div><div class="movie-tag">мультфильм</div><p class="muted">Зимняя магия и команда хранителей</p></article>
+  <article class="movie" data-movie="Братец медвежонок" data-duration="1 ч 25 мин" data-categories="animation family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_06.jpg" alt="Иллюстрация к фильму «Братец медвежонок»" loading="lazy"><span>Братец медвежонок</span></div><div class="movie-meta"><strong>Братец медвежонок</strong><small>6+ · 2003</small></div><div class="movie-tag">мультфильм</div><p class="muted">Путешествие о семье и прощении</p></article>
+  <article class="movie" data-movie="Рождественские хроники" data-duration="1 ч 44 мин" data-categories="winter family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_07.jpg" alt="Иллюстрация к фильму «Рождественские хроники»" loading="lazy"><span>Рождественские хроники</span></div><div class="movie-meta"><strong>Рождественские хроники</strong><small>12+ · 2018</small></div><div class="movie-tag">фильм</div><p class="muted">Приключение в праздничном городе</p></article>
+  <article class="movie" data-movie="Маленькая принцесса" data-duration="1 ч 37 мин" data-categories="family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_08.jpg" alt="Иллюстрация к фильму «Маленькая принцесса»" loading="lazy"><span>Маленькая принцесса</span></div><div class="movie-meta"><strong>Маленькая принцесса</strong><small>6+ · 1995</small></div><div class="movie-tag">фильм</div><p class="muted">Светлая история надежды</p></article>
+  <article class="movie" data-movie="В поисках Немо" data-duration="1 ч 40 мин" data-categories="animation family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_09.jpg" alt="Иллюстрация к фильму «В поисках Немо»" loading="lazy"><span>В поисках Немо</span></div><div class="movie-meta"><strong>В поисках Немо</strong><small>6+ · 2003</small></div><div class="movie-tag">мультфильм</div><p class="muted">Большое путешествие через океан</p></article>
+  <article class="movie" data-movie="Зверополис" data-duration="1 ч 48 мин" data-categories="animation family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_10.jpg" alt="Иллюстрация к фильму «Зверополис»" loading="lazy"><span>Зверополис</span></div><div class="movie-meta"><strong>Зверополис</strong><small>6+ · 2016</small></div><div class="movie-tag">мультфильм</div><p class="muted">Город, где возможно всё</p></article>
+  <article class="movie" data-movie="Дружба навсегда" data-duration="1 ч 32 мин" data-categories="family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_11.jpg" alt="Иллюстрация к фильму «Дружба навсегда»" loading="lazy"><span>Дружба навсегда</span></div><div class="movie-meta"><strong>Дружба навсегда</strong><small>6+ · 2020</small></div><div class="movie-tag">семейный фильм</div><p class="muted">Добрая история о человеке и собаке</p></article>
+  <article class="movie" data-movie="Снежная королева" data-duration="1 ч 05 мин" data-categories="winter animation family" onclick="chooseMovie(this)"><div class="poster-img"><img src="images/poster_12.jpg" alt="Иллюстрация к фильму «Снежная королева»" loading="lazy"><span>Снежная королева</span></div><div class="movie-meta"><strong>Снежная королева</strong><small>0+ · 1957</small></div><div class="movie-tag">мультфильм</div><p class="muted">Классическая сказка среди льда и снега</p></article>
+ </div>
+</section>
+<section class="cinema-story">
+ <div class="story-copy">
+  <div class="eyebrow">CINEMA SPACE · ОСОБЕННАЯ АТМОСФЕРА</div>
+  <h2>Не просто<br><i>посмотреть.</i><br>Почувствовать.</h2>
+  <p>Тёплый свет перед началом сеанса, любимая история на большом экране и тот самый момент, когда весь зал замирает.</p>
+  <a href="#booking" class="story-link">Выбрать места <span>↗</span></a>
+ </div>
+ <div class="story-visual">
+  <img src="images/poster_02.jpg" alt="Зимнее киноприключение">
+  <div class="story-caption"><small>THE WINTER COLLECTION</small><strong>Время для историй,<br>которые согревают.</strong></div>
+ </div>
+ <div class="story-stats">
+  <div><b>12</b><span>историй в афише</span></div>
+  <div><b>96</b><span>мест в кинозале</span></div>
+  <div><b>∞</b><span>эмоций после титров</span></div>
+ </div>
+</section>
+<section class="booking" id="booking">
+ <div class="panel">
+  <div class="eyebrow">Ваш идеальный сеанс</div><h3>Забронируйте места</h3><div class="muted">Выберите дату, время и места в кинозале</div>
+  <div class="step"><span class="step-num">1</span><strong>Дата посещения</strong></div>
+  <div class="date-list" id="dateList">
+   <button class="choice active" data-date="Сегодня" onclick="chooseDate(this)"><small>СРЕДА</small><strong>03 дек.</strong></button>
+   <button class="choice" data-date="Завтра" onclick="chooseDate(this)"><small>ЧЕТВЕРГ</small><strong>04 дек.</strong></button>
+   <button class="choice" data-date="Пятница" onclick="chooseDate(this)"><small>ПЯТНИЦА</small><strong>05 дек.</strong></button>
+   <button class="choice" data-date="Суббота" onclick="chooseDate(this)"><small>СУББОТА</small><strong>06 дек.</strong></button>
+  </div>
+  <div class="step"><span class="step-num">2</span><strong>Время сеанса</strong></div>
+  <div class="time-list" id="timeList">
+   <button class="choice" data-time="12:00" onclick="chooseTime(this)"><strong>12:00</strong></button>
+   <button class="choice" data-time="15:30" onclick="chooseTime(this)"><strong>15:30</strong></button>
+   <button class="choice active" data-time="19:30" onclick="chooseTime(this)"><strong>19:30</strong></button>
+   <button class="choice" data-time="21:45" onclick="chooseTime(this)"><strong>21:45</strong></button>
+  </div>
+  <div class="step"><span class="step-num">3</span><strong>Выберите места</strong></div>
+  <div class="screen-wrap"><div class="screen"></div><div class="screen-label">ЭКРАН</div></div>
+  <div class="seat-map" id="seatMap"></div>
+  <div class="legend"><span><i class="dot"></i> Свободно</span><span><i class="dot sel"></i> Выбрано</span><span><i class="dot busy"></i> Занято</span></div>
+  <div class="extras">
+   <div class="step"><span class="step-num">4</span><strong>Тип билета и льготы</strong></div>
+   <div class="field-grid">
+    <label class="field">Категория билета
+     <select id="ticketType" onchange="updateSummary()">
+      <option value="adult">Стандартный — 2 500 ₸</option>
+      <option value="student">Студенческий — скидка 20%</option>
+      <option value="child">Детский — скидка 15%</option>
+      <option value="senior">Пенсионный — скидка 20%</option>
+     </select>
+    </label>
+    <label class="field">Подтверждение льготы
+     <select id="proof" onchange="updateSummary()">
+      <option value="no">Не требуется</option>
+      <option value="yes">Документ будет предъявлен на входе</option>
+     </select>
+    </label>
+   </div>
+   <p class="hint" id="benefitHint">Выберите категорию билета. Для льготного тарифа потребуется подтверждающий документ.</p>
+   <div class="step"><span class="step-num">5</span><strong>Дополнительно</strong></div>
+   <label class="checkline"><input type="checkbox" id="combo" onchange="updateSummary()"> <span><b>Комбо-набор</b><small>Попкорн + напиток · 1 800 ₸ на выбранный заказ</small></span></label>
+   <div class="field-grid promo-row">
+    <label class="field">Промокод
+     <input id="promo" type="text" placeholder="Например, CINEMA10" oninput="updateSummary()">
+    </label>
+    <div class="promo-help">Промокод <b>CINEMA10</b> даёт дополнительную скидку 10% на билеты.</div>
+   </div>
+   <div class="step"><span class="step-num">6</span><strong>Способ оплаты</strong></div>
+   <div class="payment-grid">
+    <label class="pay-option"><input type="radio" name="payment" value="Kaspi QR" checked onchange="updateSummary()"><span><b>Kaspi QR</b><small>Оплата по QR-коду</small></span></label>
+    <label class="pay-option"><input type="radio" name="payment" value="Банковская карта" onchange="updateSummary()"><span><b>Банковская карта</b><small>Visa / Mastercard</small></span></label>
+    <label class="pay-option"><input type="radio" name="payment" value="Apple Pay" onchange="updateSummary()"><span><b>Apple Pay</b><small>Быстрая оплата</small></span></label>
+    <label class="pay-option"><input type="radio" name="payment" value="В кассе кинотеатра" onchange="updateSummary()"><span><b>В кассе</b><small>Оплатить при получении</small></span></label>
+   </div>
+  </div>
+ </div>
+ <aside class="panel summary">
+  <div class="eyebrow">Ваш заказ</div><h3>Детали билета</h3>
+  <div class="summary-movie"><strong id="summaryMovie">Лис и пёс</strong><small id="summaryMeta">Сегодня · 19:30 · Зал №2</small></div>
+  <div class="line"><span>Цена за место</span><strong>2 500 ₸</strong></div>
+  <div class="line"><span>Количество</span><strong id="count">0</strong></div>
+  <div class="line"><span>Тариф</span><strong id="tariffLabel">Стандартный</strong></div>
+  <div class="line"><span>Скидка</span><strong id="discount">0 ₸</strong></div>
+  <div class="line"><span>Дополнительно</span><strong id="extrasTotal">0 ₸</strong></div>
+  <div class="line"><span>Оплата</span><strong id="paymentLabel">Kaspi QR</strong></div>
+  <div class="line"><span>Ваши места</span></div>
+  <div class="selected-list" id="selectedList">Места пока не выбраны</div>
+  <div class="total"><span>Итого к оплате</span><strong id="total">0 ₸</strong></div>
+  <button class="btn full" id="bookBtn" disabled onclick="bookSeats()">Забронировать</button>
+  <div class="notice" id="notice"></div>
+  <div class="small-note">Учебный демонстрационный проект. Бронирование работает в рамках открытой страницы и не отправляет реальные платежи.</div>
+ </aside>
+</section>
+</main>
+<footer><div class="footer-brand">CINEMA SPACE</div><small>От любимых мультфильмов детства до зимних сказок.</small><small>Учебный проект · Лабораторная работа №14</small></footer>
+<script>
+const PRICE=2500, ROWS=6, COLS=16;
+const bookedBySession=new Map();
+const selected=new Set();
+let movie="Лис и пёс", date="Сегодня", time="19:30";
+const initialBooked=["A3","A4","B7","B8","C12","D2","D15","E5","F10","F11"];
+function sessionKey(){return movie+"|"+date+"|"+time}
+function bookedSeats(){if(!bookedBySession.has(sessionKey()))bookedBySession.set(sessionKey(),new Set(initialBooked));return bookedBySession.get(sessionKey())}
+function renderSeats(){
+ selected.clear();const map=document.getElementById("seatMap");map.innerHTML="";
+ for(let r=0;r<ROWS;r++){
+  const row=document.createElement("div");row.className="row";
+  const label=document.createElement("div");label.className="row-label";label.textContent=String.fromCharCode(65+r);row.append(label);
+  for(let c=1;c<=COLS;c++){
+   if(c===9){const gap=document.createElement("div");row.append(gap)}
+   const id=String.fromCharCode(65+r)+c,btn=document.createElement("button");btn.className="seat";btn.textContent=c;
+   btn.setAttribute("aria-label",`Ряд ${String.fromCharCode(65+r)}, место ${c}`);
+   if(bookedSeats().has(id)){btn.classList.add("booked");btn.disabled=true;btn.title="Место занято"}
+   btn.addEventListener("click",()=>toggleSeat(id,btn));row.append(btn);
+  }map.append(row);
+ }updateSummary();
+}
+function toggleSeat(id,btn){if(bookedSeats().has(id))return;if(selected.has(id)){selected.delete(id);btn.classList.remove("selected")}else{selected.add(id);btn.classList.add("selected")}updateSummary()}
+function filterMovies(el){
+ document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ const filter=el.dataset.filter;
+ document.querySelectorAll(".movie").forEach(card=>{
+  const cats=card.dataset.categories.split(" ");
+  card.classList.toggle("hidden",filter!=="all" && !cats.includes(filter));
+ });
+}
+function chooseMovie(el){document.querySelectorAll(".movie").forEach(x=>x.classList.remove("active"));el.classList.add("active");movie=el.dataset.movie;document.getElementById("notice").classList.remove("show");renderSeats()}
+function chooseDate(el){document.querySelectorAll("#dateList .choice").forEach(x=>x.classList.remove("active"));el.classList.add("active");date=el.dataset.date;document.getElementById("notice").classList.remove("show");renderSeats()}
+function chooseTime(el){document.querySelectorAll("#timeList .choice").forEach(x=>x.classList.remove("active"));el.classList.add("active");time=el.dataset.time;document.getElementById("notice").classList.remove("show");renderSeats()}
+function updateSummary(){
+ const seats=[...selected].sort(), count=seats.length;
+ const type=document.getElementById("ticketType").value;
+ const rates={adult:0,student:.20,child:.15,senior:.20};
+ const names={adult:"Стандартный",student:"Студенческий",child:"Детский",senior:"Пенсионный"};
+ const proof=document.getElementById("proof").value;
+ const hint=document.getElementById("benefitHint");
+ hint.textContent=type==="adult"?"Стандартный тариф без подтверждения льготы.":(proof==="yes"?"Не забудьте предъявить подтверждающий документ при входе.":"Для применения льготного тарифа выберите подтверждение документа. Документ проверяется сотрудником кинотеатра.");
+ let base=count*PRICE, discount=Math.round(base*rates[type]);
+ if(type!=="adult" && proof!=="yes") discount=0;
+ const promo=document.getElementById("promo").value.trim().toUpperCase()==="CINEMA10";
+ const promoDiscount=promo?Math.round((base-discount)*.10):0;
+ const extras=document.getElementById("combo").checked?1800:0;
+ const total=base-discount-promoDiscount+extras;
+ const payment=document.querySelector('input[name="payment"]:checked').value;
+ document.getElementById("count").textContent=count;
+ document.getElementById("selectedList").textContent=count?seats.join(" · "):"Места пока не выбраны";
+ document.getElementById("total").textContent=total.toLocaleString("ru-RU")+" ₸";
+ document.getElementById("tariffLabel").textContent=names[type];
+ document.getElementById("discount").textContent=(discount+promoDiscount).toLocaleString("ru-RU")+" ₸";
+ document.getElementById("extrasTotal").textContent=extras.toLocaleString("ru-RU")+" ₸";
+ document.getElementById("paymentLabel").textContent=payment;
+ document.getElementById("summaryMovie").textContent=movie;
+ document.getElementById("summaryMeta").textContent=date+" · "+time+" · Зал №2";
+ document.getElementById("bookBtn").disabled=!count || (type!=="adult" && proof!=="yes");
+ document.getElementById("bookBtn").textContent=(type!=="adult" && proof!=="yes")?"Подтвердите льготу":"Забронировать";
+}
+function bookSeats(){
+ if(!selected.size)return;
+ const bs=bookedSeats();for(const id of selected)bs.add(id);
+ const count=selected.size, seats=[...selected].sort();
+ const amount=document.getElementById("total").textContent;
+ const payment=document.querySelector('input[name="payment"]:checked').value;
+ selected.clear();renderSeats();
+ const notice=document.getElementById("notice");notice.textContent=`Заявка оформлена! Места: ${seats.join(", ")}. К оплате: ${amount}. Способ оплаты: ${payment}. Это демонстрационный режим — реальные платежи не списываются.`;notice.classList.add("show");
+}
+renderSeats();
+</script>
+</body></html>
